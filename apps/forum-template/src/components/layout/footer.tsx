@@ -29,9 +29,9 @@ export default function Registration() {
   return (
     <Wrapper>
       <TextGroup>
-        <p>精鏡傳媒股份有限公司 版權所有</p>
+        <p>鏡報新聞網股份有限公司 版權所有</p>
         <p>
-          Copyright © 2023 Mirror Media All rights reserved
+          Copyright © 2026 Mirror Daily INC. All rights reserved
           本網站圖文非經本社同意不得刊載
         </p>
       </TextGroup>

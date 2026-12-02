@@ -43,7 +43,7 @@ const color = {
   },
   black: '#000000',
   white: '#ffffff',
-  gray: '#b3b3b3',
+  gray: '#9696A0',
 }
 
 const zIndex = {

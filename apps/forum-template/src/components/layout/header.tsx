@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import Link from 'next/link'
 import { zIndex, color, breakpoint } from '~/styles/theme'
 import { ShareButton } from '@readr-media/share-button'
-import MirrormediaIcon from '~/icons/mirror-media-icon.svg'
+import MirrordailyIcon from '~/icons/mirror-daily-logo.svg'
 import Sidebar from '~/components/sidebar'
 import NavLists from '~/components/layout/nav-lists'
 import { sideBarTextColor } from '~/config'
@@ -41,13 +40,13 @@ const HeaderWrapper = styled.div<{ $isVisible: boolean }>`
   }
 
   .mirror-media-icon {
-    width: 70px;
-    height: 30px;
+    width: 80px;
+    height: 39px;
     display: block;
 
     ${breakpoint.xl} {
-      width: 70px;
-      height: 30px;
+      width: 80px;
+      height: 39px;
     }
   }
 `
@@ -83,14 +82,14 @@ export default function Header() {
   }, [prevScrollPos])
   return (
     <HeaderWrapper $isVisible={isVisible}>
-      <Link
-        href="https://www.mirrormedia.mg/"
+      <a
+        href="https://www.mirrordaily.news/"
         target="_blank"
         rel="noopener noreferrer nofollow"
         className="mirror-media-icon"
       >
-        <MirrormediaIcon />
-      </Link>
+        <MirrordailyIcon />
+      </a>
 
       <Aside>
         <NavLists />

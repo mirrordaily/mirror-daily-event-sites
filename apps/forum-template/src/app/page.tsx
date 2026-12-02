@@ -16,7 +16,6 @@ import Schedule from '~/components/schedule'
 import Registration from '~/components/registration'
 import RelatedPost from '~/components/related-post'
 import Partners from '~/components/partners'
-import { staticFileDestination } from '~/config'
 import { NavListsProvider } from '~/contexts/nav-list'
 
 const Main = styled.main`
@@ -80,37 +79,37 @@ export default function Home() {
   const navLists: NavItem[] = [
     {
       title: '論壇簡介',
-      href: `${staticFileDestination}#introduction`,
+      href: '#introduction',
       show: !(introQrCodeSrc === '' && introText === ''),
     },
     {
       title: '活動影音',
-      href: `${staticFileDestination}#video`,
+      href: '#video',
       show: Boolean(videoSrc),
     },
     {
       title: '與會陣容',
-      href: `${staticFileDestination}#speakers`,
+      href: '#speakers',
       show: Boolean(speakers?.length),
     },
     {
       title: '論壇議程',
-      href: `${staticFileDestination}#schedule`,
+      href: '#schedule',
       show: Boolean(schedule?.length),
     },
     {
       title: '相關報導',
-      href: `${staticFileDestination}#related-post`,
+      href: '#related-post',
       show: Boolean(relatedPost?.length),
     },
     {
       title: '報名資訊',
-      href: `${staticFileDestination}#registration`,
+      href: '#registration',
       show: Boolean(registrationText),
     },
     {
       title: '共同推動',
-      href: `${staticFileDestination}#partners`,
+      href: '#partners',
       show: shouldShowPartners,
     },
   ]

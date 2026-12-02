@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import styled from 'styled-components'
-import Link from 'next/link'
 import {
   disableBodyScroll,
   enableBodyScroll,
@@ -137,7 +136,7 @@ export default function SideMenu() {
     }
 
     return (
-      <Link
+      <a
         key={index}
         href={item.href}
         onClick={() => {
@@ -145,7 +144,7 @@ export default function SideMenu() {
         }}
       >
         <MenuList>{item.title}</MenuList>
-      </Link>
+      </a>
     )
   })
 

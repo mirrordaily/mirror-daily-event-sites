@@ -1,4 +1,4 @@
-import React from 'react' // eslint-disable-line
+import React from 'react'
 import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import CopyAlert from './copy-alert'

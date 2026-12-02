@@ -8,12 +8,12 @@
 
 ### 開發與測試
 
-1. 建立 `.env`、`.env.local`、`.env.dev`、`.env.devBuild`、`.env.prod` 檔案，參考下方 [環境變數](#Environment Variables (環境變數)) 資訊進行設定。
-2. 從根目錄開啟 IDE，使用 `pnpm install` 安裝環境依賴。
-3. 複製 forum-template 資料夾，自行將資料夾名稱命名為此次專案名稱。
-4. 接著，使用 `pnpm --filter [apps name] run dev` 啟動服務，進行開發測試。
-5. 開發完畢後，若要進行測試，使用 `pnpm --filter [apps name] run build:dev` 來建構 dev 環境測試檔案（已設定 `output: 'export'`，build 會直接生成 `out` 靜態專題資料夾），並將資料夾內的檔案們放上 dev GCS。
-6. **測試完畢** 後，**若要部署正式站**，使用 `pnpm --filter [apps name] run build:prod` 來建構正式環境程式，並將資料夾內的檔案們放上 GCS。
+1. 複製 forum-template 資料夾，自行將資料夾名稱命名為此次**專案名稱（此文件後續將專案名稱用 app name 表示）**，記得也要調整新專案內 packages.json 的 `name` 為 app name。
+2. 建立 `.env`、`.env.local`、`.env.dev`、`.env.devBuild`、`.env.prod` 檔案，參考下方 [環境變數](#Environment Variables (環境變數)) 資訊進行設定。
+3. 從根目錄開啟 IDE，使用 `pnpm install` 安裝環境依賴。
+4. 接著，使用 `pnpm --filter [app name] run dev` 啟動服務，進行開發測試。
+5. 開發完畢後，若要進行測試，使用 `pnpm --filter [app name] run build:dev` 來建構 dev 環境測試檔案（已設定 `output: 'export'`，build 會直接生成 `out` 靜態專題資料夾），並將資料夾內的檔案們放上 dev GCS。
+6. **測試完畢** 後，**若要部署正式站**，使用 `pnpm --filter [app name] run build:prod` 來建構正式環境程式，並將資料夾內的檔案們放上 GCS。
 
 註：安裝依賴時，`@readr-media/react-image` 與 `@readr-media/share-button` 會因 peer dependency 尚未支援 React 19 而出現 warning，實際運作不受影響，詳見[根目錄 README](../../README.md)。
 
@@ -53,7 +53,7 @@ next.js 會吃 .env 與 .env.local 這 2 個環境變數檔案。目前的設計
 
 | 變數名稱                           | 資料型態 | 初始值    | 變數說明                              |
 | ---------------------------------- | -------- | --------- | ------------------------------------- |
-| NEXT_PUBLIC_PROJECT_NAME           | 字串     | ''        | 專案名稱                              |
+| NEXT_PUBLIC_PROJECT_NAME           | 字串     | ''        | app name                              |
 | NEXT_PUBLIC_OG_TITLE               | 字串     | ''        | OG 標題                               |
 | NEXT_PUBLIC_OG_DESC                | 字串     | ''        | OG 描述                               |
 | NEXT_PUBLIC_PRIMARY_COLOR          | 字串     | '#ECF7FF' | 專題主色                              |
@@ -88,7 +88,7 @@ next.js 會吃 .env 與 .env.local 這 2 個環境變數檔案。目前的設計
 #### .env
 
 ```
-NEXT_PUBLIC_PROJECT_NAME={專案名稱}
+NEXT_PUBLIC_PROJECT_NAME={app name}
 NEXT_PUBLIC_OG_TITLE={OG 標題}
 NEXT_PUBLIC_OG_DESC={OG 描著}
 NEXT_PUBLIC_PRIMARY_COLOR={HEX 色碼}
@@ -130,8 +130,8 @@ NEXT_PUBLIC_DATA_JSON={prod json 路徑}
 
 ## 部屬
 
-論壇專題需透過執行 `pnpm --filter [apps name] run build:[env]` 指令後，生成 `out` 資料夾（next.config.ts 已設定 `output: 'export'`）。
-在指定的 Google Cloud Storage(GCS) 上創立該次論壇 slug 名稱的的資料夾後，將 `out` 內的所有檔案放入 GCS 資料夾內。
+論壇專題需透過執行 `pnpm --filter [app name] run build:[env]` 指令後，生成 `out` 資料夾（next.config.ts 已設定 `output: 'export'`）。
+在指定的 Google Cloud Storage(GCS) 上創立該次論壇 slug 名稱（基於 app name）的資料夾後，將 `out` 內的所有檔案放入 GCS 資料夾內。
 
 可參照下方部署環境資訊，上傳檔案到指定 GCS。
 
