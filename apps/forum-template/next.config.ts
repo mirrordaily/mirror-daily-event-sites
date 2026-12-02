@@ -3,13 +3,13 @@ import type { NextConfig } from 'next'
 let assetPrefixPath = ''
 switch (process.env.NEXT_PUBLIC_ENV) {
   case 'prod':
-    assetPrefixPath = `https://www.mirrormedia.mg/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
+    assetPrefixPath = `https://www.mirrordaily.news/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
     break
   case 'staging':
-    assetPrefixPath = `https://staging.mirrormedia.mg/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
+    assetPrefixPath = `https://staging.mirrordaily.news/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
     break
   case 'dev':
-    assetPrefixPath = `https://dev.mirrormedia.mg/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
+    assetPrefixPath = `https://dev.mirrordaily.news/projects/${process.env.NEXT_PUBLIC_PROJECT_NAME}`
     break
   default:
     assetPrefixPath = ''

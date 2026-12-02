@@ -36,9 +36,9 @@ const LogosImage = styled.div`
   gap: 20px;
 
   .readr-media-react-image {
-    max-width: 128px;
-    max-height: 30px;
-    height: 40px;
+    max-width: 160px;
+    max-height: 48px;
+    height: 48px;
     width: auto;
   }
 `
@@ -97,9 +97,9 @@ export default function Partners({
       <h1>共同推動</h1>
       <LogosWrapper>
         {renderLogoByType('主辦單位')}
-        {renderLogoByType('指導單位')}
         {renderLogoByType('協辦單位')}
-        {renderLogoByType('合作單位')}
+        {renderLogoByType('協力夥伴')}
+        {renderLogoByType('合作夥伴')}
         {renderLogoByType('贊助單位')}
       </LogosWrapper>
     </Wrapper>

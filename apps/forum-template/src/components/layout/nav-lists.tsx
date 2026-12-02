@@ -1,6 +1,5 @@
 import React from 'react'
 import styled from 'styled-components'
-import Link from 'next/link'
 
 import { breakpoint, color } from '~/styles/theme'
 import { useNavLists } from '~/contexts/nav-list'
@@ -51,9 +50,9 @@ export default function NavLists() {
         }
 
         return (
-          <Link key={index} href={item.href}>
+          <a key={index} href={item.href}>
             <Item $show={item.show}>{item.title}</Item>
-          </Link>
+          </a>
         )
       })}
     </Wrapper>
