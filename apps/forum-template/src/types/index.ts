@@ -64,31 +64,35 @@ export type ForumData = {
     pageInfo: {
       heroImage_mobile?: {
         content: string
-        construction: string
+        instruction: string
       }
       heroImage_tablet?: {
         content: string
-        construction: string
+        instruction: string
       }
       heroImage_desktop?: {
         content: string
-        construction: string
+        instruction: string
       }
       introduction?: {
         content: string
-        construction: string
+        instruction: string
       }
       qrCode?: {
         content: string
-        construction: string
+        instruction: string
       }
       video?: {
         content: string
-        construction: string
+        instruction: string
       }
       registration?: {
         content: string
-        construction: string
+        instruction: string
+      }
+      registration_links?: {
+        content: string
+        instruction: string
       }
     }
     schedule: ScheduleItem[]

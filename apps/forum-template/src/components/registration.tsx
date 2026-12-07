@@ -2,7 +2,6 @@ import styled from 'styled-components'
 import { defaultBlockStyle } from '~/styles/shared-style'
 import ContentBlock from '~/components/shared/content-block'
 import { color, breakpoint } from '~/styles/theme'
-import Link from 'next/link'
 
 const Wrapper = styled.div`
   ${defaultBlockStyle}
@@ -18,7 +17,7 @@ const ButtonWrapper = styled.div`
 
 const ApplyButton = styled.div`
   cursor: pointer;
-  background-color: #2d9bd7;
+  background-color: #282dad;
   color: ${color.white};
   font-size: 16px;
   font-weight: 700;
@@ -47,17 +46,17 @@ export default function Registration({ content }: RegistrationProps) {
     <Wrapper id="registration">
       <h1>報名資訊</h1>
       <ContentBlock content={content} />
-      <ButtonWrapper>
-        <Link
-          href="https://mirrormedia.oen.tw/events/3ECnDDv7zxjsXxLelvVFXQlqWPd"
-          target="_blank"
-        >
-          <ApplyButton>信用卡報名</ApplyButton>
-        </Link>
-        <Link href="https://forms.gle/nhKaxJRBsyGPcZPF6" target="_blank">
-          <ApplyButton>匯款報名</ApplyButton>
-        </Link>
-      </ButtonWrapper>
+      {/* 因為報名截止了所以先隱藏，未來考慮設定截止時間！？ */}
+      {false && (
+        <ButtonWrapper>
+          <a
+            href="https://mirrordaily.oen.tw/events/3HOf7Bm5flk2DieiLxE9QdPOtT7"
+            target="_blank"
+          >
+            <ApplyButton>報名網址</ApplyButton>
+          </a>
+        </ButtonWrapper>
+      )}
     </Wrapper>
   )
 }

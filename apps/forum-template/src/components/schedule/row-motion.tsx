@@ -89,7 +89,6 @@ const RowContent = styled.div<{ $isOrderOdd: boolean }>`
   }
 
   .topic {
-    font-family: 'Noto Serif TC', serif;
     word-break: break-all;
 
     ${breakpoint.xl} {

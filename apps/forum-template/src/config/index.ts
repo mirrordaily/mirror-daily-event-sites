@@ -6,16 +6,17 @@ const projectName: string = String(process.env.NEXT_PUBLIC_PROJECT_NAME)
 // JSON 設定
 const JSON_URL: string =
   process.env.NEXT_PUBLIC_DATA_JSON ||
-  'https://v3-statics.mirrormedia.mg/json/2026_Resilient-Taiwan.json'
+  'https://statics-prod.mirrordaily.news/json/2026_medical-innovation-taiwan.json'
 
 // OpenGraph 設定
-const OG_TITLE: string = process.env.NEXT_PUBLIC_OG_TITLE || '2026韌性台灣論壇'
+const OG_TITLE: string =
+  process.env.NEXT_PUBLIC_OG_TITLE || '2026 醫療創新健康臺灣高峰論壇'
+
 const OG_DESC: string =
   process.env.NEXT_PUBLIC_OG_DESC ||
-  '全球地緣政治洗牌與科技秩序重組的浪潮正加速襲來。站在這場變局的風口浪尖，臺灣的戰略思維必須從過去追求的「高成長率」，全面轉向厚植「高耐受度」。本論壇以「韌性臺灣」為核心，不再止步於單一產業的技術堆疊，而是從更深層的國家安全與供應鏈博弈出發，解構臺灣在動盪時代下的生存與反制之道。'
-const OG_IMAGE_URL: string =
-  process.env.NEXT_PUBLIC_OG_IMAGE_URL ||
-  'https://v3-statics.mirrormedia.mg/images/85b38e94-b95f-43e4-90bf-e81c60e6e927.jpg'
+  '2026年，再生醫療雙法正式上路，象徵臺灣再生醫療發展邁入全新階段。面對全球生醫科技快速發展，以及智慧醫療、AI應用與精準健康持續推進，如何掌握制度革新的契機，串聯政策、臨床醫療、科研創新與產業資源，加速創新技術落地，提升醫療品質與產業競爭力，已成為臺灣邁向「健康臺灣」的重要課題。'
+
+const OG_IMAGE_URL: string = process.env.NEXT_PUBLIC_OG_IMAGE_URL || ''
 
 // Color 設定
 const primaryColor: string = process.env.NEXT_PUBLIC_PRIMARY_COLOR || '#ECF7FF'
@@ -48,37 +49,37 @@ let SITE_URL = ''
 switch (env) {
   case 'dev':
     protocol = 'https'
-    host = 'dev.mirrormedia.mg'
+    host = 'dev.mirrordaily.news'
     staticFileDestination = `${protocol}://${host}/projects/${projectName}`
     imagePrefix = `/projects/${projectName}`
-    GTM_ID = 'GTM-PBNLSMX'
-    SITE_URL = 'dev-next.mirrormedia.mg'
+    GTM_ID = 'GTM-MG9V2TJC'
+    SITE_URL = 'dev.mirrordaily.news'
 
     break
   case 'staging':
     protocol = 'https'
-    host = 'staging.mirrormedia.mg'
+    host = 'staging.mirrordaily.news'
     staticFileDestination = `${protocol}://${host}/projects/${projectName}`
     imagePrefix = `/projects/${projectName}`
-    GTM_ID = 'GTM-KVDZ27K'
-    SITE_URL = 'staging-next.mirrormedia.mg'
+    GTM_ID = 'GTM-P7XPJ6P4'
+    SITE_URL = 'staging.mirrordaily.news'
 
     break
 
   case 'prod': {
     protocol = 'https'
-    host = 'www.mirrormedia.mg'
+    host = 'www.mirrordaily.news'
     staticFileDestination = `${protocol}://${host}/projects/${projectName}`
     imagePrefix = `/projects/${projectName}`
-    GTM_ID = 'GTM-NCH86SP'
-    SITE_URL = 'www.mirrormedia.mg'
+    GTM_ID = 'GTM-MPWSXJ4X'
+    SITE_URL = 'www.mirrordaily.news'
 
     break
   }
   default: {
     staticFileDestination = `${protocol}://${host}:3000`
     imagePrefix = ''
-    GTM_ID = 'GTM-PBNLSMX'
+    GTM_ID = 'GTM-MG9V2TJC'
 
     break
   }

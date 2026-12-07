@@ -27,13 +27,13 @@ const SwiperWrapper = styled.div`
     padding-bottom: 2rem;
   }
   .swiper-button-next {
-    color: #3b82f6;
+    color: #282dad;
   }
   .swiper-button-prev {
-    color: #3b82f6;
+    color: #282dad;
   }
   .swiper-pagination-bullet {
-    background-color: #3b82f6;
+    background-color: #282dad;
     width: 10px;
     height: 10px;
   }
